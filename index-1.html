@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe2c6">
+<title>NEET 2027 — Rajasthan Study Desk</title>
+<style>
+:root{
+  --paper:#f5ecd8;--paper2:#ead9b8;--ink:#2d2a24;--muted:#716958;
+  --wood:#6e4932;--wood2:#4e3325;--accent:#9c5b38;--green:#5d7052;
+  --shadow:0 18px 45px rgba(48,31,19,.25);--line:rgba(55,38,25,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:
+radial-gradient(circle at 20% 10%,rgba(255,255,255,.7),transparent 28%),
+linear-gradient(135deg,#e8d7b5,#f6edd9 48%,#dcc49b);min-height:100vh}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid #315c80;outline-offset:3px}
+#app{min-height:100vh;position:relative;overflow:hidden}
+.room{min-height:100vh;position:relative;padding:22px 22px 92px}
+.wall{position:absolute;inset:0 0 31%;background:
+linear-gradient(rgba(255,248,226,.82),rgba(235,216,181,.95)),
+repeating-linear-gradient(0deg,transparent 0 47px,rgba(105,76,48,.035) 48px 49px);
+box-shadow:inset 0 -20px 35px rgba(71,44,25,.08)}
+.window{position:absolute;right:4%;top:5%;width:min(290px,27vw);height:210px;border:13px solid #684936;background:#a8c3c9;box-shadow:var(--shadow);overflow:hidden}
+.window:before{content:"";position:absolute;inset:0;background:
+linear-gradient(180deg,#a8cedd 0 53%,#d49e61 54% 64%,#9b744e 65% 100%);
+}
+.window:after{content:"";position:absolute;left:44%;top:0;bottom:0;width:12px;background:#684936;box-shadow:calc(-100% - 6px) 0 0 #684936}
+.sun{position:absolute;width:48px;height:48px;border-radius:50%;background:#f1bd5d;right:22%;top:18%;box-shadow:0 0 35px #f1bd5d}
+.city{position:absolute;bottom:0;left:0;right:0;height:42%;background:
+linear-gradient(135deg,transparent 0 20%,#815c3f 21% 36%,transparent 37%),
+linear-gradient(45deg,transparent 0 48%,#704c37 49% 64%,transparent 65%);opacity:.75}
+.header{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;max-width:1200px;margin:auto}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;font:700 11px/1.4 Arial,sans-serif;color:#79513b}
+h1{font-size:clamp(32px,5vw,64px);line-height:.9;margin:8px 0 10px;max-width:620px}
+.sub{max-width:600px;color:var(--muted);font-size:16px;line-height:1.55}
+.status{background:rgba(255,249,232,.72);border:1px solid var(--line);padding:10px 13px;border-radius:10px;font:12px Arial,sans-serif;box-shadow:0 7px 18px rgba(50,30,15,.08)}
+.desk-wrap{position:relative;z-index:2;max-width:1200px;margin:40px auto 0}
+.desk{position:relative;min-height:560px;border-radius:22px 22px 8px 8px;background:
+linear-gradient(180deg,#845b3c,#6b4630 72%,#533524);box-shadow:var(--shadow);padding:30px;overflow:hidden}
+.desk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(7deg,transparent 0 50px,rgba(255,255,255,.035) 51px 53px);pointer-events:none}
+.backboard{height:80px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#8d6648;display:flex;align-items:center;justify-content:space-between;padding:10px 15px;color:#f8ead0;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.prompt{font-size:13px;opacity:.92}
+.calendar{background:#f4e6c7;color:#33291e;padding:10px 15px;border-radius:4px;box-shadow:0 5px 10px rgba(0,0,0,.18);transform:rotate(-1deg);cursor:pointer;border:0}
+.calendar strong{display:block;font-size:24px}.calendar span{font:10px Arial,sans-serif;letter-spacing:.1em}
+.objects{position:relative;height:400px}
+.obj{position:absolute;border:0;cursor:pointer;transition:transform .2s,filter .2s;box-shadow:0 12px 18px rgba(30,18,10,.22)}
+.obj:hover{transform:translateY(-6px) rotate(var(--r,0deg));filter:brightness(1.04)}
+.book{width:160px;height:215px;border-radius:5px;padding:18px 13px;text-align:left;color:#f8efd9;box-shadow:inset 8px 0 rgba(255,255,255,.07),0 12px 18px rgba(30,18,10,.25)}
+.book b{display:block;font:700 24px Georgia,serif}.book small{display:block;margin-top:95px;font:11px Arial,sans-serif;opacity:.85}
+.bio{left:8%;top:55px;background:#506451;--r:-3deg}.phy{left:22%;top:75px;background:#6b5d48;--r:2deg}.chem{left:36%;top:48px;background:#75533d;--r:-2deg}
+.notebook{left:58%;top:35px;width:205px;height:155px;background:#eee1bd;transform:rotate(3deg);padding:17px;text-align:left}
+.notebook:after{content:"";position:absolute;inset:12px;border-left:2px solid #b06d59;background:repeating-linear-gradient(#0000 0 24px,#9d8d70 25px 26px)}
+.notebook span{position:relative;z-index:1;font-size:15px;line-height:25px}
+.omr{left:75%;top:65px;width:145px;height:190px;background:#f3e9d1;padding:12px;transform:rotate(2deg);text-align:left}
+.bubbles{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bubble{height:16px;border:1px solid #5a5045;border-radius:50%}
+.pen{left:49%;top:230px;width:165px;height:15px;background:#bd793e;border-radius:20px;transform:rotate(-18deg);--r:-18deg}
+.pen:after{content:"";position:absolute;right:-18px;top:2px;border-left:18px solid #d7b274;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.highlighter{left:66%;top:250px;width:115px;height:27px;border-radius:4px;background:#d6bf54;transform:rotate(8deg);--r:8deg}
+.bottle{left:5%;top:250px;width:72px;height:145px;border-radius:18px 18px 12px 12px;background:linear-gradient(90deg,#6d8d88,#b7d1c9 45%,#587873);padding-top:0}
+.bottle:before{content:"";position:absolute;width:30px;height:20px;left:21px;top:-17px;background:#4f625f;border-radius:6px 6px 2px 2px}
+.clock{left:24%;top:275px;width:105px;height:105px;border-radius:50%;background:#eee4cf;border:10px solid #4a3427;display:grid;place-items:center;--r:1deg}
+.clock:after{content:"";width:4px;height:34px;background:#4a3427;transform:rotate(35deg);transform-origin:50% 85%;border-radius:5px}
+.sticky{left:83%;top:285px;width:125px;height:105px;background:#e3d16e;padding:14px;text-align:left;transform:rotate(-5deg);--r:-5deg}
+.sticky b{font:700 13px Arial,sans-serif}.sticky p{font-size:12px;line-height:1.4}
+.paper{left:47%;top:310px;width:190px;height:110px;background:#efe5ce;padding:13px;text-align:left;transform:rotate(3deg);--r:3deg}
+.paper b{font:700 12px Arial,sans-serif}.paper p{font-size:12px;line-height:1.4}
+.bag{left:70%;top:310px;width:150px;height:105px;background:#354b42;border-radius:18px 18px 8px 8px;color:#e8e0ca;padding:35px 15px 10px;text-align:center;transform:rotate(-2deg);--r:-2deg}
+.bag:before{content:"";position:absolute;left:43px;top:-25px;width:60px;height:45px;border:8px solid #354b42;border-bottom:0;border-radius:40px 40px 0 0}
+.bag span{font:700 11px Arial,sans-serif;letter-spacing:.1em}
+.lamp{position:absolute;right:2%;top:-5px;width:80px;height:150px;pointer-events:none}.lamp:before{content:"";position:absolute;top:0;left:20px;width:40px;height:65px;background:#d6b76c;border-radius:50% 50% 15% 15%}.lamp:after{content:"";position:absolute;top:60px;left:38px;width:6px;height:80px;background:#473126}
+.ground{position:absolute;z-index:1;left:0;right:0;bottom:0;height:31%;background:linear-gradient(#795438,#5a3b2a);box-shadow:inset 0 12px 20px rgba(35,20,10,.18)}
+.info-strip{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;max-width:1200px;margin:14px auto 0}
+.chip{background:rgba(248,237,211,.82);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font:12px Arial,sans-serif}
+#toast{position:fixed;left:50%;bottom:75px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:20;background:#29231d;color:#fff3dc;padding:12px 16px;border-radius:10px;max-width:min(90vw,500px);text-align:center;font:13px Arial,sans-serif;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.player{position:fixed;z-index:15;bottom:0;left:0;right:0;background:rgba(38,29,23,.96);color:#f4e6c7;padding:9px 16px;display:flex;align-items:center;gap:12px;justify-content:center}
+.player button{border:1px solid rgba(255,255,255,.25);background:#594438;color:#fff3dc;border-radius:7px;padding:7px 10px;cursor:pointer}.player a{color:#f0c987}.player small{opacity:.7}
+.modal{position:fixed;inset:0;background:rgba(29,22,17,.68);z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.windowbox{width:min(650px,95vw);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid #b9a684;border-radius:14px;box-shadow:var(--shadow);padding:24px;position:relative}
+.close{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:24px;cursor:pointer}
+.windowbox h2{margin:0 35px 7px;font-size:30px}.windowbox .kicker{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.progress{height:10px;background:#d5c5a5;border-radius:99px;overflow:hidden;margin:14px 0}.progress i{display:block;height:100%;background:var(--green);width:64%}
+.quiz{display:grid;gap:12px;margin-top:18px}.q{background:#fff7e7;border:1px solid var(--line);padding:12px;border-radius:8px}.q label{margin-right:12px;font:14px Arial,sans-serif}.submit{margin-top:15px;background:#594234;color:#fff2d4;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}.result{margin-top:15px;padding:13px;background:#e6eadc;border-radius:8px;display:none}
+.timer{font:700 36px/1 monospace;letter-spacing:.04em;margin:10px 0}.timer-controls{display:flex;gap:8px}.timer-controls button{border:1px solid var(--line);background:#f8efd9;padding:8px 12px;border-radius:7px;cursor:pointer}
+.notebook-page{background:#f6efdc;padding:20px;border-left:3px solid #b76655;background-image:repeating-linear-gradient(#0000 0 27px,#b9a98b 28px 29px);font-size:16px;line-height:29px;min-height:260px}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:800px){
+ .window{display:none}.room{padding:14px 12px 88px}.header{display:block}.status{margin-top:14px;display:inline-block}
+ .desk{padding:18px;min-height:720px}.objects{height:550px}.backboard{height:95px}.prompt{max-width:55%}
+ .book{width:110px;height:155px;padding:12px}.book b{font-size:18px}.book small{margin-top:65px}
+ .bio{left:3%}.phy{left:26%}.chem{left:49%}.notebook{left:3%;top:230px;width:175px;height:135px}
+ .omr{left:56%;top:230px;width:120px;height:155px}.bottle{left:4%;top:385px;width:60px;height:120px}.clock{left:20%;top:400px;width:88px;height:88px}
+ .pen{left:43%;top:380px;width:125px}.highlighter{left:45%;top:450px}.sticky{left:70%;top:390px;width:105px;height:90px}.paper{left:45%;top:485px;width:155px}.bag{display:none}
+ .lamp{display:none}.ground{height:25%}
+}
+@media(max-width:500px){
+ h1{font-size:39px}.sub{font-size:14px}.desk{min-height:700px}.objects{height:520px}
+ .bio{left:2%;top:50px}.phy{left:34%;top:62px}.chem{left:66%;top:48px}
+ .notebook{left:3%;top:225px}.omr{left:62%;top:225px}.clock{left:24%;top:390px}.sticky{left:67%;top:370px}
+ .paper{left:43%;top:475px}.pen{left:40%;top:350px}.highlighter{left:50%;top:430px}
+ .player{font-size:12px;gap:7px;padding:8px}.player small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="room">
+    <div class="wall"></div>
+    <div class="window" aria-hidden="true"><div class="sun"></div><div class="city"></div></div>
+    <header class="header">
+      <div>
+        <div class="eyebrow">Rajasthan • 2027 • Study Desk Time Capsule</div>
+        <h1>NEET 2027<br><em>Future Doctor — loading…</em></h1>
+        <p class="sub">Ek quiet study room. NCERT ke pages, mock tests, aur woh desk jahan har chhoti progress matter karti thi.</p>
+      </div>
+      <div class="status" aria-live="polite" id="status">Desk par kuch bhi click karke dekho.</div>
+    </header>
+
+    <main class="desk-wrap">
+      <section class="desk" aria-label="Interactive Rajasthan study desk">
+        <div class="backboard">
+          <div class="prompt">A little time capsule of preparation days.</div>
+          <button class="calendar" id="calendarBtn" aria-label="Open NEET 2027 calendar">
+            <span>COUNTDOWN</span><strong id="days">—</strong><span>days • conceptual</span>
+          </button>
+        </div>
+        <div class="objects">
+          <button class="obj book bio" data-book="Biology" aria-label="Open Biology NCERT-style book"><b>BIOLOGY</b><small>NCERT-style notes<br>Human physiology</small></button>
+          <button class="obj book phy" data-book="Physics" aria-label="Open Physics NCERT-style book"><b>PHYSICS</b><small>Formula margins<br>Revision marks</small></button>
+          <button class="obj book chem" data-book="Chemistry" aria-label="Open Chemistry NCERT-style book"><b>CHEMISTRY</b><small>Reactions<br>One more revision</small></button>
+          <button class="obj notebook" id="notebookBtn" aria-label="Open handwritten notebook"><span>आज फिर वही chapter खोला…<br>बस ek topic aur.<br>Margins notes se bhar gaye.</span></button>
+          <button class="obj omr" id="omrBtn" aria-label="Open OMR mock test"><b>MOCK TEST • OMR</b><div class="bubbles" aria-hidden="true"></div><small>Click to attempt</small></button>
+          <button class="obj pen" id="penBtn" aria-label="Interact with pen"></button>
+          <button class="obj highlighter" id="highBtn" aria-label="Interact with highlighter"></button>
+          <button class="obj bottle" id="bottleBtn" aria-label="Interact with water bottle"></button>
+          <button class="obj clock" id="clockBtn" aria-label="Open mock test timer"></button>
+          <button class="obj sticky" id="stickyBtn" aria-label="Interact with sticky note"><b>REMINDER</b><p>NCERT → MCQs → review.<br>Slow progress bhi progress hai.</p></button>
+          <button class="obj paper" id="paperBtn" aria-label="Open test paper"><b>TEST SERIES • 07</b><p>“Paper ke baad answer key se pehle 5 min ka silence.”</p></button>
+          <button class="obj bag" id="bagBtn" aria-label="Interact with coaching bag"><span>COACHING DAYS</span></button>
+          <div class="lamp" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="info-strip" aria-label="Experience notes">
+      <div class="chip">No apps • No games</div>
+      <div class="chip">Offline-first</div>
+      <div class="chip">Original fictional memories</div>
+      <div class="chip">Not an official NTA/NEET website</div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div class="player" aria-label="Music player">
+    <strong>♪ Bairan</strong>
+    <button id="musicBtn" aria-label="Open Bairan music link">External music</button>
+    <small>Does not autoplay • optional • offline fallback</small>
+    <a id="musicLink" href="https://www.youtube.com/results?search_query=Bairan" target="_blank" rel="noopener noreferrer" hidden>YouTube search</a>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="windowbox">
+      <button class="close" id="closeModal" aria-label="Close window">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const modal=$("#modal"), content=$("#modalContent"), status=$("#status"), toast=$("#toast");
+let lastFocus=null, clockClicks=0, bookClicks=0, timer=null, seconds=30*60;
+
+const memories={
+ Biology:["Biology",68,"Aaj ka plan: NCERT line-by-line, then MCQs.","Subah ki revision mein wahi familiar pages phir se khule."],
+ Physics:["Physics",54,"Formula sheet ke corner mein 3 stars — revisit.","Numericals ke beech rough notebook ka half page bhar gaya."],
+ Chemistry:["Chemistry",61,"Reaction map ko ek baar aur dekhna hai.","Ek chapter complete hone ka satisfaction surprisingly quiet tha."]
+};
+function notify(msg){
+ status.textContent=msg; toast.textContent=msg; toast.classList.add("show");
+ clearTimeout(notify.t); notify.t=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+function openModal(html,focusEl){
+ lastFocus=document.activeElement; content.innerHTML=html; modal.classList.add("open");
+ const close=$("#closeModal"); close.focus();
+ if(focusEl) focusEl();
+}
+function closeModal(){modal.classList.remove("open"); content.innerHTML=""; if(lastFocus) lastFocus.focus()}
+$("#closeModal").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal()});
+
+document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",()=>{
+ bookClicks++;
+ const d=memories[b.dataset.book];
+ openModal(`<div class="kicker">Study book • original fictional memory</div>
+ <h2 id="modalTitle">${d[0]}</h2><p><strong>Progress:</strong> ${d[1]}%</p>
+ <div class="progress"><i style="width:${d[1]}%"></i></div>
+ <p><strong>Last revised:</strong> This morning, 06:45</p>
+ <p><strong>Margin note:</strong> “${d[2]}”</p>
+ <p><strong>Desk memory:</strong> ${d[3]}</p>
+ <p style="color:var(--muted)">No textbook passage is reproduced here — this is an original study-room memory.</p>`);
+ if(bookClicks===5) setTimeout(()=>notify("Behind the pages: Future Doctor — one revision at a time."),300);
+}));
+
+$("#notebookBtn").addEventListener("click",()=>{
+ openModal(`<div class="kicker">Personal notebook</div><h2 id="modalTitle">Rough notebook</h2>
+ <div class="notebook-page">आज फिर वही chapter खोला…<br>
+ Mock test ke baad answers check karna सबसे tough part tha.<br>
+ NCERT margins notes se bhar gaye the.<br>
+ Kabhi-kabhi desk clean karna bhi revision jaisa lagta tha.<br>
+ Kal subah: same desk, new page.</div>`);
+});
+$("#omrBtn").addEventListener("click",()=>{
+ let qs=[1,2,3,4,5].map(n=>`<div class="q"><strong>Q${n}</strong> <label><input type="radio" name="q${n}" value="A"> A</label><label><input type="radio" name="q${n}" value="B"> B</label><label><input type="radio" name="q${n}" value="C"> C</label><label><input type="radio" name="q${n}" value="D"> D</label></div>`).join("");
+ openModal(`<div class="kicker">Local simulation • no data saved</div><h2 id="modalTitle">OMR Mock Test</h2>
+ <p>5 fictional questions. Choose an option for each.</p><div class="quiz">${qs}</div>
+ <button class="submit" id="submitOmr">Submit OMR</button><div class="result" id="result"></div>`);
+ $("#submitOmr").addEventListener("click",()=>{
+   let attempted=0; for(let i=1;i<=5;i++) if(document.querySelector(`input[name="q${i}"]:checked`)) attempted++;
+   let correct=[1,3,5].filter(i=>document.querySelector(`input[name="q${i}"]:checked`)?.value==="B").length;
+   let wrong=attempted-correct;
+   const r=$("#result"); r.style.display="block"; r.innerHTML=`<strong>Mock Test Complete</strong><br>Attempted: ${attempted}/5 • Correct: ${correct} • Incorrect: ${wrong}<br><br>Paper khatam hona bhi ek small win hai. Review calmly, then move on.`;
+   notify("OMR submitted locally — nothing was stored.");
+ });
+});
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function timerView(){return `<div class="kicker">Local mock-test timer</div><h2 id="modalTitle">Desk Clock</h2><div class="timer" id="timer">${formatTime(seconds)}</div><div class="timer-controls"><button id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div><p id="timerMsg">30-minute practice session. Timer stays in this browser tab.</p>`}
+function bindTimer(){
+ $("#start").onclick=()=>{if(timer)return; timer=setInterval(()=>{if(seconds>0){seconds--;$("#timer").textContent=formatTime(seconds)}else{clearInterval(timer);timer=null;notify("Mock timer complete.");$("#timerMsg").textContent="Time. Pen down, breathe, review."}},1000);notify("Timer started.");};
+ $("#pause").onclick=()=>{clearInterval(timer);timer=null;notify("Timer paused.");};
+ $("#reset").onclick=()=>{clearInterval(timer);timer=null;seconds=1800;$("#timer").textContent=formatTime(seconds);notify("Timer reset to 30:00.");};
+}
+$("#clockBtn").addEventListener("click",()=>{clockClicks++;openModal(timerView(),bindTimer);if(clockClicks===5)notify("Hidden note: 30 minutes passed, but the desk remembers.");});
+$("#calendarBtn").addEventListener("click",()=>{
+ const target=new Date("2027-05-02T00:00:00"); // conceptual placeholder
+ const diff=Math.max(0,Math.ceil((target-new Date())/86400000));
+ openModal(`<div class="kicker">Calendar • conceptual date</div><h2 id="modalTitle">NEET 2027</h2><p style="font-size:40px;margin:10px 0"><strong>${diff}</strong> days</p><p>This is a <strong>conceptual countdown</strong>, not an official NEET/NTA exam date. Update the date in the file if an official schedule is known.</p><p>For now: one chapter, one paper, one ordinary day at a time.</p>`);
+});
+$("#penBtn").addEventListener("click",()=>notify("Pen clicked: “Aaj ka rough work bhi kal ka revision ban sakta hai.”"));
+$("#highBtn").addEventListener("click",()=>notify("Highlighter clicked: sirf important lines — poori page yellow nahi 😄"));
+$("#bottleBtn").addEventListener("click",()=>notify("Water bottle: study break reminder. Sip, stretch, back to the page."));
+$("#paperBtn").addEventListener("click",()=>openModal(`<div class="kicker">Test series memory</div><h2 id="modalTitle">Paper #07</h2><p>“Paper ke baad answer key se pehle 5 min ka silence.”</p><p>Marks ek snapshot hain. Review aur learning uske baad aati hai.</p>`));
+$("#bagBtn").addEventListener("click",()=>notify("Coaching bag opened: notes, pens, water bottle — aur kal ka test paper."));
+$("#stickyBtn").addEventListener("click",()=>notify("Hidden sticky note: “Bas ek chapter aur.”"));
+const target=new Date("2027-05-02T00:00:00"); $("#days").textContent=Math.max(0,Math.ceil((target-new Date())/86400000));
+$("#musicBtn").addEventListener("click",()=>{notify("Opening an external YouTube search for Bairan.");$("#musicLink").click()});
+</script>
+</body>
+</html>
